@@ -35,7 +35,7 @@ The directory chosen is called **parentDir** below.
 
 After install, update the package.json's `volo.dependencies` config to have an entry in it that specifies the target name and the ID for the dependency. The ID for GitHub will be the final user/repo/tag name used. Otherwise it is the value passed to `add`. Example:
 
-``javascript
+```javascript
 {
     "volo": {
         "dependencies": {
