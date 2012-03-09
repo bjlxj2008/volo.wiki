@@ -1,5 +1,3 @@
-# Library Best Practices
-
 Systems work better when there are good default conventions. Configuration
 should be possible, but for the 80% case, the conventions should be used.
 
