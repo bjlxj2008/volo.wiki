@@ -2,7 +2,7 @@ These are the rules [volo add](https://github.com/volojs/volo/blob/master/volo/a
 
 `add` currently does not trace nested dependencies. It is possible, but just not coded yet.
 
-The logic is targeted at working for GitHub repos that exist today, to show the usefulness of this kind of tool, but the hope is to also evangelize best-practice layouts. There is also an [`overrides` section in the config](https://github.com/volojs/volo/blob/master/vololib/volo/config.js#L35) that specifies what to do for some libraries that do not quite fit the model yet, but could easily work with the addition of a package.json property.
+The logic is targeted at working for GitHub repos that exist today, to show the usefulness of this kind of tool, but the hope is to also evangelize best-practice layouts. There is also an [`overrides` section in the config](https://github.com/volojs/volo/blob/master/vololib/volo/config.js#L35) that specifies what to do for some libraries that do not quite fit the model yet, but could easily work with the addition of a property to a [package.json structure](https://github.com/volojs/volo/wiki/Library-Best-Practices#wiki-packagejson).
 
 * [Target resolution to an URL](#resolution)
     * [GitHub identifiers](#githubids)
@@ -37,7 +37,7 @@ If target is not a local directory, it gets the `github:` scheme, and the target
 
 So, all the options are normalized to a `user/repo/tag` identifier.
 
-A package.json is fetched for that `user/repo/tag`. If it exists, and if it contains a `volo.url` or `volo.archive` property, then that value is used for the location of the dependency.
+A [package.json](https://github.com/volojs/volo/wiki/Library-Best-Practices#wiki-packagejson) is fetched for that `user/repo/tag`. If it exists, and if it contains a `volo.url` or `volo.archive` property, then that value is used for the location of the dependency.
 
 * If `volo.url` is specified, it means it an URL to a single JS file.
 * If `volo.archive` is specified, it means it is an URL to a .zip archive. 
@@ -82,7 +82,7 @@ The **target** can also be one of the following:
 
 ## [Detecting AMD projects](#detectamd) <a name="detectamd"></a>
 
-If the `add` command either specifies `-amd` or it happens from a directory that has a package.json with:
+If the `add` command either specifies `-amd` or it happens from a directory that has a [package.json](https://github.com/volojs/volo/wiki/Library-Best-Practices#wiki-packagejson) with:
 
 ```javascript
 "amd": {
@@ -133,7 +133,8 @@ volo unpacks the .zip file in a temporary directory. **It assumes the zip file w
         * else: just grab the "main" JS file and use that as the target.
 * else:
     * if: there is only one JS file in the directory, use that one file as the target.
-    * else if: there was a .js file that had the /*package.json*/ comment use that as the target
+    * else if: there was a .js file that had the /*package.json
+*/ comment use that as the target
     * else if: there is a file that matches `[localName].js` use that as the target.
     * else: keep the whole directory as the target for the add.
 
@@ -160,7 +161,7 @@ Once the target is in its final destination, **only if AMD**, then JS files are 
 
 ## [Recording the add](#recordingadd) <a name="recordingadd"></a>
 
-After addition of the dependency, if the project has a package.json file, the package.json file is modified. A `volo.dependencies` config is updated to have an entry in it that specifies the target name and the ID for the dependency. The ID for GitHub will be the final user/repo/tag name used. Otherwise it is URL used for the single JS file/archive. Example **package.json** for something added from GitHub:
+After addition of the dependency, if the project has a [package.json](https://github.com/volojs/volo/wiki/Library-Best-Practices#wiki-packagejson) file, the package.json file is modified. A `volo.dependencies` config is updated to have an entry in it that specifies the target name and the ID for the dependency. The ID for GitHub will be the final user/repo/tag name used. Otherwise it is URL used for the single JS file/archive. Example **package.json** for something added from GitHub:
 
 ```javascript
 {
