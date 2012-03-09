@@ -1,16 +1,18 @@
-These are the rules `[volo add](https://github.com/volojs/volo/blob/master/volo/add/doc.md)` uses to know what to keep from a bundle it installs. volo can also handle single JS file installs, but that installation is fairly straightfrward. 
+These are the rules [volo add](https://github.com/volojs/volo/blob/master/volo/add/doc.md) uses to know what to keep from a bundle it installs. volo can also handle single JS file installs, but that installation is fairly straightforward. 
 
-`add` currently does not trace nested dependencies. It would be good to support this, but declaring dependencies needs to be sorted out in a way that works for GitHub identifiers. I think it would work similar to how volo.mappings in the package.json is described below.
+`add` currently does not trace nested dependencies. It is possible, but just not coded up yet.
 
 The logic is a bit involved because it was targeted at working for github repos that exist today, to show the usefulness of this kind of tool, and then hopefully encourage more standardized project layouts. These tools allow adding underscore, backbone and dojo to a project. jquery can also be added, but only because of an [`overrides` section in the config](https://github.com/volojs/volo/blob/master/volo/volo/config.js#L34) that specifies what to do for the `jquery/jquery` dependency.
 
-The rules below assume a `volo.js add target` is done, where the installed bundle has a name of **target**. By default, **target** is a GitHub identifier, either `user/repo` or `user/repo/tag`. If just `user/repo` is used, then the github API is used to find the latest version tag (or master if no version tags).  The target can also be:
+The rules below assume a `volo.js add target` is done, where the installed bundle has a name of **target**. By default, **target** is a GitHub identifier, either `query`, `user/repo` or `user/repo/tag`. If `query`, then the GitHub V2 search API is used, and a `user/repo` value is generated from the first search result. If just `user/repo` is used, then the GitHub API is used to find the latest version tag (or master if no version tags).  The target can also be:
 
 * symlink:path/to/symlink/target
 * a/local/path (path existence is checked first, if it does not exist, then it is assumed to be a GitHub identifier). If a local path is specified, then that directory is copied and treated as an unpacked directory from a tar.gz file.
 * http(s)://some.domain.com/path/to/target.tar.gz
 
-GitHub IDs are converted to an URL that points to a tar.gz file for that user/repo/tag combination.
+(As mentioned, a target can just be `http(s)://some.domain.com/path/to/lib.js` to install a single JS file, but that installation is straightforward.)
+
+GitHub IDs are converted to an URL that points to a .zip file for that user/repo/tag combination. tar.gz files could be used, it just was easier to get started cross platform by using .zip.
 
 If the `add` command either specifies `-amd` or it happens from a directory that has a package.json with:
 
@@ -31,12 +33,17 @@ then it will do the **if AMD** actions mentioned below.
 
 The directory chosen is called **parentDir** below.
 
-> Still TODO:
-> 
-> After install, update the package.json's `volo.mappings` config to have an entry in it
-> that specifies the target name and the ID for the dependency. The ID for GitHub will be
-> the final user/repo/tag name used. Otherwise it is the value passed to `add`. Example:
->     "underscore": "documentcloud/underscore/1.2.3"
+After install, update the package.json's `volo.dependencies` config to have an entry in it that specifies the target name and the ID for the dependency. The ID for GitHub will be the final user/repo/tag name used. Otherwise it is the value passed to `add`. Example:
+
+``javascript
+{
+    "volo": {
+        "dependencies": {
+            "underscore": "github:documentcloud/underscore/1.2.3"
+        }
+    }
+}
+```
 
 ## From symlink <a name="symlink"></a>
 
@@ -52,9 +59,9 @@ define(['./targetDir/mainValue'], function (main) {
 
 By doing this, there is no need to specify a configuration for the AMD loader, it just finds all the modules by convention.
 
-## From a .tar.gz bundle <a name="bundle"></a>
+## From a .zip bundle <a name="bundle"></a>
 
-volo unpacks the tar.gz file in a temporary directory. It looks in the directory and applies the following rules in this order:
+volo unpacks the .zip file in a temporary directory. **It assumes the zip file will create one directory that has all of the zip file contents in it**. It looks in the directory and applies the following rules in this order:
 
 * if: there is a package.json file or just one .js file at the top level and it has a /*package.json */comment, and **if**: there is a "main" property, read it.
     * Parse the file for AMD, then CommonJS, dependencies
