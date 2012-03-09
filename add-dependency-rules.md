@@ -4,7 +4,17 @@ These are the rules [volo add](https://github.com/volojs/volo/blob/master/volo/a
 
 The logic is targeted at working for GitHub repos that exist today, to show the usefulness of this kind of tool, but the hope is to also evangelize best-practice layouts. There is also an [`overrides` section in the config](https://github.com/volojs/volo/blob/master/vololib/volo/config.js#L35) that specifies what to do for some libraries that do not quite fit the model yet, but could easily work with the addition of a package.json property.
 
-## Target resolution to an URL
+* [Target resolution to an URL](#resolution)
+    * [GitHub identifiers](#githubids)
+    * [Other schemes](#otherschemes)
+* [Detecting AMD projects](#detectamd)
+* [Finding the localName destination](#localname)
+* [Unpacking the archive](#unpackarchive)
+    * [From symlink](#symlink)
+    * [From a .zip bundle](#bundle)
+* [Recording the add](#recordingadd)
+
+## [Target resolution to an URL](#resolution) <a name="resolution"></a>
 
 When this command is run:
 
@@ -18,7 +28,7 @@ If there is no scheme in the target:
 
 **target** is checked to see if it is a local path to a directory. If so, then the scheme of `local:` is assigned to it, and that directory is copied and treated as the expanded contents from an archive.
 
-### GitHub identifiers
+### [GitHub identifiers](#githubids) <a name="githubids"></a>
 
 If target is not a local directory, it gets the `github:` scheme, and the target is assumed to be a GitHub identifier, either `query`, `user/repo` or `user/repo/tag`. volo distinguishes between these values based on the number of front slashes.
 
@@ -62,7 +72,7 @@ The end result is an URL, to either a single JS file or an archive. Right now on
 
 That is the `github:` scheme resolution of **target**. 
 
-### Other Schemes
+### [Other schemes](#otherschemes) <a name="otherschemes"></a>
 
 The **target** can also be one of the following:
 
@@ -70,7 +80,7 @@ The **target** can also be one of the following:
 * `http(s)://some.domain.com/path/to/target.zip` - directly specifying an archive URL.
 * `http(s)://some.domain.com/path/to/lib.js` - an URL to a single JS file for install. Its installation is very straightforward. The rest of this document is concerned with archive URLs.
 
-## Detecting AMD projects
+## [Detecting AMD projects](#detectamd) <a name="detectamd"></a>
 
 If the `add` command either specifies `-amd` or it happens from a directory that has a package.json with:
 
@@ -82,7 +92,7 @@ If the `add` command either specifies `-amd` or it happens from a directory that
 
 then it will do the **if AMD** actions mentioned below.
 
-## Finding the localName Destination
+## [Finding the localName destination](#localname) <a name="localname"></a>
 
 Once the archive URL is known, the **localName** is determined. It can be passed in to the `add` command, but usually it is not, so the localName value is determined from the name of the archive -- the archive file name without the file extension.
 
@@ -97,9 +107,9 @@ Listed in order of preference:
 
 The directory chosen is called **parentDir** below.
 
-## Unpacking the Archive
+## [Unpacking the archive](#unpackarchive) <a name="unpackarchive"></a>
 
-### From symlink <a name="symlink"></a>
+### [From symlink](#symlink) <a name="symlink"></a>
 
 Just creates the symlink at `parentDir/target`.
 
@@ -113,7 +123,7 @@ define(['./targetDir/mainValue'], function (main) {
 
 By doing this, there is no need to specify a configuration for the AMD loader, it just finds all the modules by convention.
 
-### From a .zip bundle <a name="bundle"></a>
+### [From a .zip bundle](#bundle) <a name="bundle"></a>
 
 volo unpacks the .zip file in a temporary directory. **It assumes the zip file will create one directory that has all of the zip file contents in it**. It looks in the directory and applies the following rules in this order:
 
@@ -148,7 +158,7 @@ Once the target is in its final destination, **only if AMD**, then JS files are 
 * target is scanned for CommonJS/Node module usage. If it is a CommonJS/Node module it is wrapped in define(). If __dirname or __filename are used, values for those variables are generated.
 * else: if not a CJS/Node module, wrap in define call. If `depends` and `exports` are passed on the command line, use those in the conversion. Those are the same options that can be passed to the [amdify](https://github.com/volojs/volo/blob/master/volo/amdify/doc.md) volo command.
 
-## Recording the add
+## [Recording the add](#recordingadd) <a name="recordingadd"></a>
 
 After addition of the dependency, if the project has a package.json file, the package.json file is modified. A `volo.dependencies` config is updated to have an entry in it that specifies the target name and the ID for the dependency. The ID for GitHub will be the final user/repo/tag name used. Otherwise it is URL used for the single JS file/archive. Example **package.json** for something added from GitHub:
 
