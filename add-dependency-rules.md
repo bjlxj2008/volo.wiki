@@ -2,8 +2,7 @@ These are the rules [volo add](https://github.com/volojs/volo/blob/master/volo/a
 
 `add` currently does not trace nested dependencies. It is possible, but just not coded yet.
 
-The logic is targeted at working for GitHub repos that exist today, to show the usefulness of this kind of tool, but the hope is to also evangelize best-practice layouts. There is also an [`overrides` section in the config](https://github.com/volojs/volo/blob/master/volo/volo/config.js#L34) that specifies what to do for some libraries that do not quite fit the model yet, but could easily work with the addition of a package.json property.
-
+The logic is targeted at working for GitHub repos that exist today, to show the usefulness of this kind of tool, but the hope is to also evangelize best-practice layouts. There is also an [`overrides` section in the config](https://github.com/volojs/volo/blob/master/vololib/volo/config.js#L35) that specifies what to do for some libraries that do not quite fit the model yet, but could easily work with the addition of a package.json property.
 
 ## Target resolution to an URL
 
@@ -71,7 +70,7 @@ The **target** can also be one of the following:
 * `http(s)://some.domain.com/path/to/target.zip` - directly specifying an archive URL.
 * `http(s)://some.domain.com/path/to/lib.js` - an URL to a single JS file for install. Its installation is very straightforward. The rest of this document is concerned with archive URLs.
 
-### Detecting AMD projects
+## Detecting AMD projects
 
 If the `add` command either specifies `-amd` or it happens from a directory that has a package.json with:
 
@@ -129,7 +128,7 @@ volo unpacks the .zip file in a temporary directory. **It assumes the zip file w
 Once the final target is chosen:
 
 * if: the target is a directory:
-    * Remove a [configurable list](https://github.com/volojs/volo/blob/master/volo/volo/config.js#L41) of directories and files from target. Currently it removes:
+    * Remove a [configurable list](https://github.com/volojs/volo/blob/master/vololib/volo/config.js#L54) of directories and files from target. Currently it removes:
         * .gitignore
         * test
         * tests
@@ -149,7 +148,7 @@ Once the target is in its final destination, **only if AMD**, then JS files are 
 
 ## Recording the add
 
-After addition of the dependency, the package.json's `volo.dependencies` config is updated to have an entry in it that specifies the target name and the ID for the dependency. The ID for GitHub will be the final user/repo/tag name used. Otherwise it is URL used for the single JS file/archive. Example for something added from GitHub:
+After addition of the dependency, if the project has a package.json file, the package.json file is modified. A `volo.dependencies` config is updated to have an entry in it that specifies the target name and the ID for the dependency. The ID for GitHub will be the final user/repo/tag name used. Otherwise it is URL used for the single JS file/archive. Example **package.json** for something added from GitHub:
 
 ```javascript
 {
