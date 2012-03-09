@@ -123,7 +123,9 @@ volo unpacks the .zip file in a temporary directory. **It assumes the zip file w
         * else: just grab the "main" JS file and use that as the target.
 * else:
     * if: there is only one JS file in the directory, use that one file as the target.
-    * else: if there was a .js file that had the /*package.json*/ comment use that as the target.
+    * else if: there was a .js file that had the /*package.json*/ comment use that as the target
+    * else if: there is a file that matches `[localName].js` use that as the target.
+    * else: keep the whole directory as the target for the add.
 
 Once the final target is chosen:
 
