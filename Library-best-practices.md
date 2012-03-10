@@ -1,4 +1,3 @@
-
 Systems work better when there are good default conventions. Configuration
 should be possible, but for the 80% case, the conventions should be used.
 
@@ -242,11 +241,11 @@ The package.json looks like this:
 
 When volo installs "baz" it will install it like so:
 
-    * js/
-        * baz/
-            * array.js
-            * fn.js
-            * object.js
+* js/
+    * baz/
+        * array.js
+        * fn.js
+        * object.js
 
 The project using baz can get the modules by doing these kinds of calls:
 
