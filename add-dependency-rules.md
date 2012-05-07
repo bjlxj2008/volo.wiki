@@ -100,7 +100,8 @@ Once the archive is fetched from the archive URL, `add` looks in the *current wo
 
 Listed in order of preference:
 
-* package.json's `amd.baseUrl` directory
+* package.json's `volo.baseUrl` value
+* package.json's `amd.baseUrl` value
 * js/
 * scripts/
 * current working directory.
