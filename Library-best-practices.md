@@ -14,6 +14,7 @@ they have slightly different guidelines.
     * [Main module example](#collectionmainexample)
     * [Independent module example](#collectionindependentexample)
 * [package.json](#packagejson)
+    * [amd](#amd)
     * [volo.baseUrl](#volobaseurl)
     * [volo.url or volo.archive](#volourlarchive)
     * [volo.dependencies](#volodependencies)
@@ -293,6 +294,10 @@ volo understands the following properties in a package.json:
     }
 }
 ```
+
+### [amd](#amd) <a name="amd"></a>
+
+If this object exists, then it informs volo that the project is an AMD project, and it should try to convert non-AMD JS dependencies that are added vi `volo add` with `volo amdify`. `volo add -amdoff` can be used to avoid this conversion.
 
 ### [volo.baseUrl](#volobaseurl) <a name="volobaseurl"></a>
 
