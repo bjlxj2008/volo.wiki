@@ -283,10 +283,9 @@ volo understands the following properties in a package.json:
 
 ```javascript
 {
-    "amd": {
-        "baseUrl": ""
-    },
+    "amd": {},
     "volo": {
+        "baseUrl": "",
         "url": "",
         "archive: "",
         "dependencies": {},
@@ -295,9 +294,9 @@ volo understands the following properties in a package.json:
 }
 ```
 
-### [amd.baseUrl](#amdbaseurl) <a name="amdbaseurl"></a>
+### [volo.baseUrl](#volobaseurl) <a name="volobaseurl"></a>
 
-The directory inside this directory to use as the baseUrl for an AMD loader.
+The directory inside this directory to use as the baseUrl to install dependencies.
 volo will use this directory instead of the directories it would favor
 by [convention](https://github.com/volojs/volo/wiki/add-dependency-rules#wiki-localname).
 
