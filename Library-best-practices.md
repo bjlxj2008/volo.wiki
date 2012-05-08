@@ -14,7 +14,7 @@ they have slightly different guidelines.
     * [Main module example](#collectionmainexample)
     * [Independent module example](#collectionindependentexample)
 * [package.json](#packagejson)
-    * [amd.baseUrl](#amdbaseurl)
+    * [volo.baseUrl](#volobaseurl)
     * [volo.url or volo.archive](#volourlarchive)
     * [volo.dependencies](#volodependencies)
     * [volo.type](#volotype)
@@ -287,7 +287,7 @@ volo understands the following properties in a package.json:
     "volo": {
         "baseUrl": "",
         "url": "",
-        "archive: "",
+        "archive": "",
         "dependencies": {},
         "type": ""
     }
