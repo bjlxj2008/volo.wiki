@@ -9,4 +9,4 @@ Some documentation about volo -- its motivations, designs and best practices for
 Some docs related to code:
 
 * [[Creating a volo command]] - how to create a command that can be run by volo. This is useful when wanting to extend volo itself to do other things.
-* [[Teaching volo add about a non-standard library]] - teach volo about a non-standard library so it can be easily installed by other volo users
+* [Teaching volo add about a non-standard library](https://github.com/volojs/repos/wiki/teaching-volo-about-non-standard-browser-libraries) - teach volo about a non-standard library so it can be easily installed by other volo users
