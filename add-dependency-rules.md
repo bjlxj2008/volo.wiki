@@ -1,4 +1,4 @@
-These are the rules [volo add](https://github.com/volojs/volo/blob/master/volo/add/doc.md) uses to know what to keep from a bundle it installs. volo can also handle single JS file installs, but that installation is fairly straightforward. 
+These are the rules [volo add](https://github.com/volojs/volo/blob/master/vololib/add/doc.md) uses to know what to keep from a bundle it installs. volo can also handle single JS file installs, but that installation is fairly straightforward. 
 
 `add` currently does not trace nested dependencies. It is possible, but just not coded yet.
 
