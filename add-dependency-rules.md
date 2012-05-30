@@ -1,6 +1,6 @@
 These are the rules [volo add](https://github.com/volojs/volo/blob/master/vololib/add/doc.md) uses to know what to keep from a bundle it installs. volo can also handle single JS file installs, but that installation is fairly straightforward. 
 
-`add` currently does not trace nested dependencies. It is possible, but just not coded yet.
+`add` currently does recursively add dependencies. It is possible, but just not coded yet.
 
 The logic is targeted at working for GitHub repos that exist today, to show the usefulness of this kind of tool, but the hope is to also evangelize best-practice layouts. There is also an [`overrides` section in the config](https://github.com/volojs/volo/blob/master/vololib/volo/config.js#L35) that specifies what to do for some libraries that do not quite fit the model yet, but could easily work with the addition of a property to a [package.json structure](https://github.com/volojs/volo/wiki/Library-Best-Practices#wiki-packagejson).
 
