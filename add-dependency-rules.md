@@ -64,7 +64,9 @@ Example repo "foo", that specifies a path to a zip file in the GitHub Download a
 }
 ```
 
-If the package.json does not exist for that `user/repo/tag` combination, then the a zipball URL from GitHub for that `user/repo/tag` combination is generated using GitHub's API. The normally end up looking like:
+If the package.json does not exist for that `user/repo/tag` combination, or if it does not contain a "volo" property, then the [volojs/repos](https://github.com/volojs/repos) repo is consulted to see if there is an "override" for that project. The volojs/repos repo is organized by `user/repo`, and if there is a package.json in that location, the "volo" information from that package.json override is used.
+
+If there is still no "volo" information from a package.json, then the a zipball URL from GitHub for that `user/repo/tag` combination is generated using GitHub's API. The normally end up looking like:
 
     https://github.com/[user]/[repo]/zipball/[tag]
 
