@@ -1,34 +1,71 @@
+A new volo command is just a package that can be installed via npm that exports a certain API.
+
 There is a command template that can make it easy to bootstrap the structure to develop a command:
 
     > volo create yourcommand volojs/create-command-template
     > cd yourcommand
 
-yourcommand/main.js is where the command is implemented.
+yourcommand/index.js is where the command is implemented.
+
+The [command template's index.js](https://github.com/volojs/create-command-template/blob/master/index.js) implements all of the command API to show docs, declare flags, validate arguments and finally run, so it gives a good flavor for the extent of the command API. 
+
+Here is an annotated version:
+
+```javascript
+var fs = require('fs'),
+    path = require('path');
+
+module.exports = {
+    summary: 'A help summary.',
+
+    //This is a longer form version of the help. markdown
+    //is the suggested file format to use.
+    doc: fs.readFileSync(path.join(__dirname, 'doc.md'), 'utf8'),
+
+    //Declare flags that are accepted. This one accepts
+    //a -u flag, and it gets converted to
+    //namedArgs.upper = true for the validate() and
+    //run() calls below.
+    flags: {
+        'u': 'upper'
+    },
+
+    //Optional, validates the arguments passed to the command.
+    //volo commands can take name=value arguments (stored in
+    //the namedArgs as namedArgs.name = value), and positional 
+    //arguments, passed after namedArgs
+    //in the order they were received. Flags show up as namedArgs.
+    validate: function (namedArgs, arg1, arg2) {
+        if (!arg1) {
+            return new Error('Please enter a greeting');
+        }
+        if (!arg2) {
+            return new Error('Please enter a name.');
+        }
+    },
+
+    //Runs the command. More info on the d and v
+    //arguments below.
+    run: function (d, v, namedArgs, arg1, arg2) {
+        var message = arg1 + ' ' + arg2 + '!';
+        if (namedArgs.upper) {
+            message = message.toUpperCase();
+        }
+
+        d.resolve(message);
+    }
+};
+```
+
+The **d** argument to run() is a deferred to call when the command is done.
+Since node and network APIs can be async, commands can complete asynchronously.
+Call `d.resolve()` with a string that will be printed to indicate success, and 
+`d.reject()` with an Error object if there is a failure.
+
+The **v** argument to run() is an object that offers some utility methods. Its API is still in flux (but should maintain backwards compatible for a while, with newer versions giving a deprecation warning if they go away). It needs more docs, but you can look at [the implementation of v.js]() for more information.
 
 See [create-command-template's README.md](https://github.com/volojs/create-command-template)
 for instructions on how to create a symlink to your command so you can develop
 it and test it with volo.
 
-Once it is done, put it up on GitHub. People can install it by doing:
-
-    > volo acquire yourGitHubUserName/yourcommand
-
-## Implementation details
-
-Each command is an [AMD module](https://github.com/amdjs/amdjs-api/wiki/AMD).
-It is similar to a Node module, but mostly just has a define() function wrapper,
-and __dirname and __filename are **not** available (use module.uri instead).
-
-The [text loader plugin](http://requirejs.org/docs/api.html#text)
-is available to load text into your command. This is how the expanded help doc
-for your command is loaded.
-
-You also have access to any of the modules shipped as part of volo.
-
-One of those modules is the [q promise library](https://github.com/kriskowal/q) if you would like to use promises in your command. It is not a requirement to use promises in your command though.
-
-See [this directory](https://github.com/volojs/volo/tree/master/vololib) for the commands that ship with volo for inspiration on how to code a command.
-
-See [this directory](https://github.com/volojs/volo/tree/master/vololib/volo) for a list of utility modules that ship with volo.
-
-The API for commands and the modules included in volo are likely to change frequently since volo is a new project.
+Once it is done, publish it to npm.
