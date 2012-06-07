@@ -321,7 +321,7 @@ Right now only .zip file URLs are supported.
 A way to specify external dependencies of this library. The dependency name is
 specified and the value for the dependency name is one of the following:
 
-* A GitHub identifier: `owner/repo/tag`
+* A GitHub identifier: `owner/repo/tag`, or `owner/repo` or `repo` (which uses github search to convert to `owner/repo`).
 * An URL to a single JS file or .zip file.
 
 Example:
@@ -331,7 +331,7 @@ Example:
     "volo": {
         "dependencies": {
             "backbone": "documentcloud/backbone/0.9.0",
-            "jquery": "jquery/jquery/master",
+            "jquery": "jquery",
             "swfobject": "http://swfobject.googlecode.com/files/swfobject_2_2.zip"
         }
     }
