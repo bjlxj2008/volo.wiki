@@ -49,7 +49,7 @@ The full command API that is used to implement the clean, lint and uglify comman
 
 Notice the **v.** and **n.** used in some of the strings. These are special modifiers for the command.
 
-**v.** means "convert the string to a call on a `v` helper object. For the clean command above, it translates to `v.rm('a.min.js')`. The `v` helper object is described at the end of the [[Creating a volo command]] page. But it allows you to do some basic file operations in a cross-platform way.
+**v.** means "convert the string to a call on a `v` helper object". For the clean command above, it translates to `v.rm('a.min.js')`. The `v` helper object is described at the end of the [[Creating a volo command]] page. But it allows you to do some basic file operations in a cross-platform way.
 
 **n.** means "look in the local `node_modules/.bin/` folder for an executable by that name, if there is not one there, then use any globally installed node executable script". Since this example locally installed jshint and uglify-js, it will find those commands in the `node_module/.bin/` directory.
 
