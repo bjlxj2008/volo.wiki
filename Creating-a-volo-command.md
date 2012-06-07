@@ -62,7 +62,13 @@ Since node and network APIs can be async, commands can complete asynchronously.
 Call `d.resolve()` with a string that will be printed to indicate success, and 
 `d.reject()` with an Error object if there is a failure.
 
-The **v** argument to run() is an object that offers some utility methods. Its API is still in flux (but should maintain backwards compatible for a while, with newer versions giving a deprecation warning if they go away). It needs more docs, but you can look at [the implementation of v.js]() for more information.
+**It is important** that you call `d.resolve()` or `d.reject()` to indicate the command has finished. Otherwise volo may hang waiting for the output, or not properly move to the next task.
+
+The **v** argument to run() is an object that offers some utility methods. Its API is still in flux (but should maintain backwards compatible for a while, with newer versions giving a deprecation warning if they go away). It needs more docs, but you can look at [the implementation of v.js](https://github.com/volojs/volo/blob/master/lib/v.js#L42) for more information.
+
+If you need to do some nontrivial control async control flow, you can use the version of q's promises that volo bundles by calling `v.require('q')`.
+
+However, volo commands can also just be shell-like strings, or an array of shell-like strings that will be executed in order. See the [[Creating a volofile]] page.
 
 See [create-command-template's README.md](https://github.com/volojs/create-command-template)
 for instructions on how to create a symlink to your command so you can develop
