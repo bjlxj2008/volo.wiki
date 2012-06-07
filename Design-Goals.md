@@ -1,6 +1,5 @@
-
 * Written in JavaScript
-* One .js file
+* <strike>One .js file</strike>
 * GitHub as the primary registry
 * Work with plain URLs to single JS files or zip/tar.gz archives
 * Treat AMD as first class, but don't be annoying about it
@@ -13,18 +12,20 @@ sufficient and awesome to build tools. Besides, a front end engineer needs to
 understand callbacks, and there are tools like [promises]() that can help
 give it a more linear flow.
 
-## One JS file
+## <strike>One JS file</strike>
 
-One JS file is easy to install and easy to mentally process.
+This is still a wish, but difficult to manage with the module ID resolution expectations in Node. Hopefully a modification to [amdefine](http://github.com/jrburke/amdefine) could allow this to work, but for now it is a collection of modules that work with Node's module ID resolution rules.
 
-volo is a series of AMD modules that are combined using the RequireJS optimizer,
+> One JS file is easy to install and easy to mentally process.
+>
+> volo is a series of AMD modules that are combined using the RequireJS optimizer,
 and RequireJS is shipped with a node adapter to allow bundling all the code
 into one file.
-
-This is one of the primary benefits of AMD -- allowing multiple modules in one
+>
+> This is one of the primary benefits of AMD -- allowing multiple modules in one
 file.
-
-Ideally, one day node will support AMD and allow named modules that are only
+>
+> Ideally, one day node will support AMD and allow named modules that are only
 visible within the current module. That would reduce some of the size of volo,
 and it would make it easy to deliver these kinds of single JS file utilities
 that are made up of a few components.
