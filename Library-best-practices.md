@@ -16,7 +16,7 @@ they have slightly different guidelines.
 * [package.json](#packagejson)
     * [amd](#amd)
     * [volo.baseUrl](#volobaseurl)
-    * [volo.url or volo.archive](#volourlarchive)
+    * [volo.url](#volourl)
     * [volo.dependencies](#volodependencies)
     * [volo.type](#volotype)
 * [Minimizing GitHub](#minimizinggithub)
@@ -120,7 +120,7 @@ If your library has specific dependencies it needs, specify them in the
 package.json file. See the [package.json](#packagejson) for more details.
 
 If the collection needs to be built in some way before they are distributed,
-use the volo.archive property in the [package.json](#packagejson) to indicate
+use the volo.url property in the [package.json](#packagejson) to indicate
 where to find the built sources.
 
 ### [Main module example](#collectionmainexample) <a name="collectionmainexample"></a>
@@ -198,7 +198,7 @@ modules that are only for internal consumption by "bar".
 
 This project is constructed as AMD and/or CommonJS/Node modules. You could use
 this kind of layout, but output a built, single JS file. In that case, the
-layout would be similar, but you would specify a `volo.archive` in the
+layout would be similar, but you would specify a `volo.url` in the
 [package.json](#packagejson).
 
 * bar/
@@ -288,7 +288,6 @@ volo understands the following properties in a package.json:
     "volo": {
         "baseUrl": "",
         "url": "",
-        "archive": "",
         "dependencies": {},
         "type": ""
     }
@@ -307,14 +306,15 @@ by [convention](https://github.com/volojs/volo/wiki/add-dependency-rules#wiki-lo
 
 Only useful for applications, not really for libraries.
 
-### [volo.url or volo.archive](#volourlarchive) <a name="volourlarchive"></a>
+### [volo.url](#volourl) <a name="volourl"></a>
 
-Specifies where to find the built version of this library. Only use one or
-the other:
+Specifies where to find the built version of this library. Either specify
+and URL to a single JS file, or to a zip file. 
 
-* Use **volo.url** if it is an URL to a single file to install.
-* Use **volo.archive** if the built version is an URL to an archive bundle.
-Right now only .zip file URLs are supported.
+You can use `{version}`
+in the string value to specify that the version to be installed can be
+swapped into that location in the URL. This allows you to only set up
+the URL once in a package.json, no need to change it for every release.
 
 ### [volo.dependencies](#volodependencies) <a name="volodependencies"></a>
 
@@ -377,7 +377,7 @@ when `volo add query` is used.
 
 ### [package.json in GitHub](#packagejsongithub) <a name="packagejsongithub"></a>
 
-Only place a package.json file in GitHub. Set volo.url or volo.archive to
+Only place a package.json file in GitHub. Set volo.url to
 indicate where to find the file. Example:
 
 ```javascript
@@ -399,7 +399,7 @@ This approach makes it easy to find the library via `volo search` or
 ### [package.json with tags in GitHub](#packagejsontagsgithub) <a name="packagejsontagsgithub"></a>
 
 Same as the package.json in GitHub approach, but use the special {version} token
-in the volo.archive or volo.url value:
+in the volo.url value:
 
 ```javascript
 {
