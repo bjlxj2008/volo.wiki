@@ -37,12 +37,9 @@ If target is not a local directory, it gets the `github:` scheme, and the target
 
 So, all the options are normalized to a `user/repo/tag` identifier.
 
-A [package.json](https://github.com/volojs/volo/wiki/Library-Best-Practices#wiki-packagejson) is fetched for that `user/repo/tag`. If it exists, and if it contains a `volo.url` or `volo.archive` property, then that value is used for the location of the dependency.
+A [package.json](https://github.com/volojs/volo/wiki/Library-Best-Practices#wiki-packagejson) is fetched for that `user/repo/tag`. If it exists, and if it contains a `volo.url` property, then that value is used for the location of the dependency.
 
-* If `volo.url` is specified, it means it an URL to a single JS file.
-* If `volo.archive` is specified, it means it is an URL to a .zip archive. 
-
-Both `volo.url` and `volo.archive` can contain a `{version}` substring, which is replaced with the numeric value from the `tag`.
+`volo.url` can contain a `{version}` substring, which is replaced with the numeric value from the `tag`.
 
 Here is an example package.json for jQuery, since it places its releases on its CDN:
 
@@ -59,7 +56,7 @@ Example repo "foo", that specifies a path to a zip file in the GitHub Download a
 ```javascript
 {
     "volo": {
-        "archive": "https://github.com/downloads/jrburke/foo/foo-{version}.zip"
+        "url": "https://github.com/downloads/jrburke/foo/foo-{version}.zip"
     }
 }
 ```
