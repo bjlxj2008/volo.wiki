@@ -10,6 +10,10 @@ Best practices for end users:
 * [[Application best practices]] - the best practices to use when building an application/top level project that uses libraries that also use best practices.
 * [[add dependency rules]] - the rules `volo add` uses to find and add new dependencies to a project. The best practices result from the conventions used by `volo add`.
 
+Usage directories:
+
+* [[create templates]] - template projects that are known to work well with `volo create`.
+
 Some docs related to code:
 
 * [[Creating a volofile]] - a short introduction to making a simple volofile.
