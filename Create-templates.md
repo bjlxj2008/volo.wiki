@@ -4,6 +4,10 @@ Template projects that are known to work with `volo create`, listed in alphabeti
 
 * [h5bp/html5-boilerplate](https://github.com/h5bp/html5-boilerplate)
 
+## i
+
+* [iceddev/frozen-dev-boilerplate](https://github.com/iceddev/frozen-dev-boilerplate)
+
 ## m
 
 * [mozilla/mortar-app-stub](https://github.com/mozilla/mortar-app-stub)
