@@ -19,7 +19,7 @@ they have slightly different guidelines.
     * [volo.url](#volourl)
     * [volo.dependencies](#volodependencies)
     * [volo.type](#volotype)
-* [Minimizing GitHub Use](#minimizinggithubuse)
+* [Minimizing GitHub Use](#minimizinggithub)
     * [Just publish a ZIP file](#publishzip)
     * [Just publish a JS file](#publishjs)
     * [package.json in GitHub](#packagejsongithub)
@@ -42,7 +42,7 @@ they have slightly different guidelines.
   JS file, and optionally, the .min.js version of the file.
 * Host the library on GitHub. You do not have to do development there, just
   provide the library with tags matching the releases. See
-  [minimizing GitHub use](#minimizinggithubuse)
+  [Minimizing GitHub Use](#minimizinggithub)
   below.
 
 If your library has specific dependencies it needs, specify them in a /*package.json */
@@ -349,7 +349,7 @@ the [directory cleaning rules](https://github.com/volojs/volo/wiki/add-dependenc
 This is useful to use to overrided keeping the directory when otherwise the
 [default add logic](https://github.com/volojs/volo/wiki/add-dependency-rules#wiki-bundle) would just pull out one JS file.
 
-## [Minimizing GitHub](#minimizinggithub) <a name="minimizinggithub"></a>
+## [Minimizing GitHub Use](#minimizinggithub) <a name="minimizinggithub"></a>
 
 If you prefer to not use GitHub to develop your code, there are few options that
 can still be used by default with volo.
