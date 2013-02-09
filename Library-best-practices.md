@@ -19,7 +19,7 @@ they have slightly different guidelines.
     * [volo.url](#volourl)
     * [volo.dependencies](#volodependencies)
     * [volo.type](#volotype)
-* [Minimizing GitHub](#minimizinggithub)
+* [Minimizing GitHub Use](#minimizinggithubuse)
     * [Just publish a ZIP file](#publishzip)
     * [Just publish a JS file](#publishjs)
     * [package.json in GitHub](#packagejsongithub)
@@ -42,7 +42,7 @@ they have slightly different guidelines.
   JS file, and optionally, the .min.js version of the file.
 * Host the library on GitHub. You do not have to do development there, just
   provide the library with tags matching the releases. See
-  [minimizing GitHub use](#minimizegithub)
+  [minimizing GitHub use](#minimizinggithubuse)
   below.
 
 If your library has specific dependencies it needs, specify them in a /*package.json */
