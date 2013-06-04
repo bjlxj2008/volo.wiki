@@ -19,6 +19,7 @@ they have slightly different guidelines.
     * [volo.url](#volourl)
     * [volo.dependencies](#volodependencies)
     * [volo.type](#volotype)
+    * [volo.ignore](#voloignore)
 * [Minimizing GitHub Use](#minimizinggithub)
     * [Just publish a ZIP file](#publishzip)
     * [Just publish a JS file](#publishjs)
@@ -289,7 +290,8 @@ volo understands the following properties in a package.json:
         "baseUrl": "",
         "url": "",
         "dependencies": {},
-        "type": ""
+        "type": "",
+        "ignore": []
     }
 }
 ```
@@ -348,6 +350,20 @@ the [directory cleaning rules](https://github.com/volojs/volo/wiki/add-dependenc
 
 This is useful to use to overrided keeping the directory when otherwise the
 [default add logic](https://github.com/volojs/volo/wiki/add-dependency-rules#wiki-bundle) would just pull out one JS file.
+
+### [volo.ignore](#voloignore) <a name="voloignore"></a>
+
+Introduced in 0.3.0: Specifies an array of top-level files or directories to ignore. If it is specified, then this list is used instead of the default set used for directory installs: `[".gitignore", "demo", "demos", "doc", "docs", "example", "examples", "test", "tests"]`.
+
+volo.ignore only supports full file names or directories that are at the top of the directory list. It does not support subdirectory or file globbing. Example:
+
+```javascript
+{
+    "volo": {
+        "ignore": [".gitignore", "test", "examples"]
+    }
+}
+```
 
 ## [Minimizing GitHub Use](#minimizinggithub) <a name="minimizinggithub"></a>
 
