@@ -355,12 +355,12 @@ This is useful to use to overrided keeping the directory when otherwise the
 
 Introduced in 0.3.0: Specifies an array of top-level files or directories to ignore. If it is specified, then this list is used instead of the default set used for directory installs: `[".gitignore", "demo", "demos", "doc", "docs", "example", "examples", "test", "tests"]`.
 
-volo.ignore only supports full file names or directories that are at the top of the directory list. It does not support subdirectory or file globbing. Example:
+volo.ignore supports entries that are supported by [node-glob](https://github.com/isaacs/node-glob). Example:
 
 ```javascript
 {
     "volo": {
-        "ignore": [".gitignore", "test", "examples"]
+        "ignore": [".gitignore", "test", "examples", "**/*.txt"]
     }
 }
 ```
