@@ -1,5 +1,9 @@
 Template projects that are known to work with `volo create`, listed in alphabetic order:
 
+## a
+
+* [arikon/tpl-cli](https://github.com/arikon/tpl-cli)
+
 ## h
 
 * [h5bp/html5-boilerplate](https://github.com/h5bp/html5-boilerplate)
