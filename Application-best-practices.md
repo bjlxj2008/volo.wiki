@@ -2,7 +2,7 @@ THIS IS INCOMPLETE. A DRAFT IN PROGRESS
 
 Here is a set of best practices for your application. By using these best practices, it will be easier for other developers to come on-board with your application and to use dependencies installed by volo.
 
-volo makes it easy to start with these best practices by using [volo create](https://github.com/volojs/volo/blob/master/vololib/create/doc.md). By default it uses the [volojs/create-template](https://github.com/volojs/create-template) project template to set up a new project.
+volo makes it easy to start with these best practices by using [volo create](https://github.com/volojs/volo/blob/master/commands/create/doc.md). By default it uses the [volojs/create-template](https://github.com/volojs/create-template) project template to set up a new project.
 
 ## Project Layout
 
