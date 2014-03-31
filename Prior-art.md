@@ -4,7 +4,6 @@ This biggest difference is volo's desire to use GitHub as the default code regis
 
 * [npm](#npm)
 * [cpm](#cpm)
-* [bpm](#bpm)
 * [Summary](#summary)
 
 ## [npm](#npm) <a name="npm"></a>
@@ -31,16 +30,6 @@ It may be the case that some of the things that volo does for web projects could
 * It uses a custom registry instead of GitHub.
 
 It is hopeful that some work could be reused or coordinated with cpm.
-
-## [bpm](#bpm) <a name="bpm"></a>
-
-Differences with [bpm](http://getbpm.org/):
-
-The client tool is written in ruby, but it requires the use of a JavaScript engine for some features. Relying on the use of ruby when JavaScript can do the job, particularly for a tool that will help manage JavaScript-based web projects does not seem ideal. By making the tools in JavaScript, it will be easier for the end developer to modify no matter what back-end server they are using.
-
-Yehuda Katz feels that Node's async style of programming is ill-fit for these kinds of command line tools. However, JS developers are used to the async programming style in the browser, and the libraries that can help with that styles, like [q/promises](https://github.com/kriskowal/q), translate well over to the web-based work too. If we can make async programming easier for these command line tools it can improve the JS development in the browser.
-
-bpm does not use GitHub as the registry.
 
 ## [Summary](#summary) <a name="summary"></a>
 
